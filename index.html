@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Pueblo Chido — Cocina Latinoamericana · Kifisiá</title>
+<meta name="description" content="Pueblo Chido — a destination Mexican & Latin American kitchen in Kifisiá, Athens. Slow-cooked cochinita pibil, prime Black Angus cortes, hand-pressed tacos and a dynamite salsa bar, in a lush tropical dining room." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#14110D;--bg-2:#1A1611;--panel:#211B14;
+    --ivory:#F3ECDF;--ivory-dim:#C9BFAE;--muted:#9C9080;
+    --line:rgba(243,236,223,.14);--line-soft:rgba(243,236,223,.08);
+    --amber:#C68A4E;--amber-bright:#D9A05E;--amber-deep:#9C6A33;
+    --maxw:1320px;--ease:cubic-bezier(.22,.61,.36,1);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased}
+  body{font-family:'Jost',system-ui,sans-serif;background:var(--bg);color:var(--ivory);line-height:1.6;font-weight:300;overflow-x:hidden;font-size:16px}
+  ::selection{background:var(--amber);color:#14110D}
+  a{color:inherit;text-decoration:none}
+  img{display:block;max-width:100%}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 clamp(18px,4vw,48px)}
+  h1,h2,h3{font-family:'Fraunces',serif;font-weight:400;line-height:1.04;letter-spacing:-.01em}
+  .label{font-size:11.5px;letter-spacing:.32em;text-transform:uppercase;color:var(--amber);font-weight:500}
+  .display{font-size:clamp(40px,6.5vw,84px);line-height:1.02}
+  .display em{font-style:italic;color:var(--amber-bright)}
+  .h2{font-size:clamp(28px,4.2vw,52px)}
+  .h2 em{font-style:italic;color:var(--amber-bright)}
+  .lead{font-size:clamp(16px,1.5vw,19px);color:var(--ivory-dim);font-weight:300}
+  .muted{color:var(--muted)}
+  .section{padding:clamp(58px,7vw,104px) 0;position:relative}
+
+  .btn{display:inline-flex;align-items:center;gap:10px;font-family:'Jost';font-weight:400;font-size:14px;letter-spacing:.06em;padding:15px 30px;border-radius:2px;cursor:pointer;border:1px solid transparent;transition:.45s var(--ease);text-transform:uppercase}
+  .btn .arr{transition:transform .45s var(--ease)}
+  .btn:hover .arr{transform:translateX(5px)}
+  .btn-amber{background:var(--amber);color:#14110D}
+  .btn-amber:hover{background:var(--amber-bright)}
+  .btn-line{border-color:var(--line);color:var(--ivory)}
+  .btn-line:hover{border-color:var(--amber);color:var(--amber-bright)}
+  .link-underline{position:relative;display:inline-flex;gap:9px;align-items:center;font-size:14px;letter-spacing:.06em;text-transform:uppercase}
+  .link-underline::after{content:"";position:absolute;left:0;bottom:-4px;height:1px;width:100%;background:var(--amber);transform:scaleX(0);transform-origin:left;transition:transform .5s var(--ease)}
+  .link-underline:hover::after{transform:scaleX(1)}
+
+  /* NAV */
+  header.nav{position:fixed;inset:0 0 auto 0;z-index:80;display:flex;align-items:center;justify-content:space-between;padding:20px clamp(18px,4vw,48px);transition:.5s var(--ease);border-bottom:1px solid transparent}
+  header.nav.solid{background:rgba(20,17,13,.86);backdrop-filter:blur(14px);border-bottom-color:var(--line-soft);padding-top:14px;padding-bottom:14px}
+  .wordmark{font-family:'Fraunces',serif;font-size:21px;letter-spacing:.02em}.wordmark b{font-weight:500}
+  .nav-c{display:flex;align-items:center;gap:36px}
+  .nav-links{display:flex;gap:28px}
+  .nav-links a{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--ivory-dim);position:relative;transition:color .4s}
+  .nav-links a:hover{color:var(--ivory)}
+  .nav-links a::after{content:"";position:absolute;left:0;bottom:-6px;height:1px;width:0;background:var(--amber);transition:width .4s var(--ease)}
+  .nav-links a:hover::after{width:100%}
+  .nav-right{display:flex;align-items:center;gap:18px}
+  .lang{display:flex;align-items:center;gap:2px;font-size:12px}
+  .lang button{background:none;border:0;color:var(--muted);cursor:pointer;font-family:'Jost';font-weight:500;padding:4px 6px;letter-spacing:.1em;transition:color .3s}
+  .lang button.active{color:var(--amber-bright)}.lang span{color:var(--line)}
+  .nav-cta{font-size:13px;letter-spacing:.1em;text-transform:uppercase;border:1px solid var(--line);padding:11px 22px;border-radius:2px;transition:.4s var(--ease)}
+  .nav-cta:hover{border-color:var(--amber);color:var(--amber-bright)}
+  .burger{display:none;flex-direction:column;gap:5px;background:none;border:0;cursor:pointer;padding:6px}
+  .burger span{width:26px;height:1.5px;background:var(--ivory);transition:.3s}
+
+  /* HERO — split, clean photo, no overlay */
+  .hero{min-height:100svh;display:flex;align-items:stretch;border-bottom:1px solid var(--line-soft)}
+  .hero-grid{display:grid;grid-template-columns:1fr 1.08fr;width:100%}
+  .hero-text{display:flex;flex-direction:column;justify-content:center;padding:130px clamp(28px,4vw,72px) 60px clamp(18px,4vw,48px);max-width:760px;margin-left:auto}
+  .hero .eyebrow{display:flex;align-items:center;gap:14px;margin-bottom:26px}
+  .hero .eyebrow .ln{width:42px;height:1px;background:var(--amber)}
+  .hero h1{font-size:clamp(54px,8vw,118px);line-height:.9;letter-spacing:-.02em}
+  .hero h1 .reveal-line{display:block;overflow:hidden}
+  .hero h1 .reveal-line i{display:block;font-style:normal;transform:translateY(105%);transition:transform 1.05s var(--ease)}
+  .hero h1 .reveal-line:nth-child(2) i{transition-delay:.12s}
+  .loaded .hero h1 .reveal-line i{transform:none}
+  .hero h1 .it{font-style:italic;color:var(--amber-bright)}
+  .hero-text p.sub{margin:28px 0 32px;color:var(--ivory-dim);font-size:clamp(15px,1.4vw,18px);max-width:46ch}
+  .hero-cta{display:flex;gap:14px;flex-wrap:wrap}
+  .hero-meta{display:flex;gap:34px;flex-wrap:wrap;margin-top:46px;padding-top:26px;border-top:1px solid var(--line)}
+  .hero-meta .k{display:block;font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--amber);margin-bottom:6px}
+  .hero-meta .v{font-size:14.5px;color:var(--ivory-dim)}
+  .hero-media{position:relative;overflow:hidden;min-height:100svh}
+  .hero-media img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+  .hero-badge{position:absolute;left:0;bottom:30px;background:var(--bg);border:1px solid var(--line);border-left:0;padding:12px 22px;font-family:'Fraunces',serif;font-style:italic;font-size:16px;color:var(--amber-bright);z-index:2}
+
+  /* SOFT BLEND — images feather into the background */
+  .about-figs .f,.spec-figure .frame,.events-media,.menu-aside .aside-img,.g-item{background:transparent}
+  .about-figs .f img,.spec-figure .frame img,.events-media img,.menu-aside .aside-img img,.g-item img{
+    -webkit-mask-image:linear-gradient(to right,transparent,#000 7%,#000 93%,transparent),linear-gradient(to bottom,transparent,#000 7%,#000 93%,transparent);
+    mask-image:linear-gradient(to right,transparent,#000 7%,#000 93%,transparent),linear-gradient(to bottom,transparent,#000 7%,#000 93%,transparent);
+    -webkit-mask-composite:source-in;mask-composite:intersect;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
+  .hero-media img{
+    -webkit-mask-image:linear-gradient(to right,transparent,#000 15%,#000 100%),linear-gradient(to bottom,#000,#000 80%,transparent);
+    mask-image:linear-gradient(to right,transparent,#000 15%,#000 100%),linear-gradient(to bottom,#000,#000 80%,transparent);
+    -webkit-mask-composite:source-in;mask-composite:intersect;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
+
+  /* TICKER */
+  .ticker{border-top:1px solid var(--line-soft);border-bottom:1px solid var(--line-soft);background:var(--bg-2);overflow:hidden;white-space:nowrap;padding:18px 0}
+  .ticker .row{display:inline-block;animation:tick 38s linear infinite}
+  .ticker .row span{font-family:'Fraunces',serif;font-style:italic;font-size:21px;color:var(--ivory-dim);margin:0 32px}
+  .ticker .row span::before{content:"—";color:var(--amber);margin-right:32px;font-style:normal}
+  @keyframes tick{to{transform:translateX(-50%)}}
+
+  .reveal{opacity:0;transform:translateY(28px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
+  .reveal.in{opacity:1;transform:none}
+  [data-delay="1"]{transition-delay:.08s}[data-delay="2"]{transition-delay:.16s}[data-delay="3"]{transition-delay:.24s}[data-delay="4"]{transition-delay:.32s}
+
+  /* ABOUT */
+  .about-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(34px,5vw,76px);align-items:center}
+  .about-text .label{margin-bottom:20px;display:inline-block}
+  .about-text h2{margin-bottom:22px}
+  .about-text p{color:var(--ivory-dim);margin-bottom:16px;max-width:52ch;font-size:16px}
+  .stats{display:flex;gap:38px;margin-top:34px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:26px}
+  .stat .num{font-family:'Fraunces',serif;font-size:clamp(32px,3.6vw,46px);color:var(--amber-bright);line-height:1}
+  .stat .cap{font-size:12px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);margin-top:8px}
+  .about-figs{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto auto;gap:16px}
+  .about-figs .f{overflow:hidden;background:linear-gradient(150deg,#241d15,#15120d);position:relative}
+  .about-figs .f img{width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--ease)}
+  .about-figs .f:hover img{transform:scale(1.05)}
+  .about-figs .big{grid-column:1 / -1;aspect-ratio:16/10}
+  .about-figs .s{aspect-ratio:1/1}
+  .ph-note{position:absolute;inset:0;display:none;align-items:center;justify-content:center;text-align:center;color:var(--muted);font-size:11px;letter-spacing:.12em;text-transform:uppercase;padding:16px}
+
+  /* SPECIALITIES */
+  .spec-grid{display:grid;grid-template-columns:1fr 1.05fr;gap:clamp(34px,5vw,76px);align-items:center}
+  .spec-figure .frame{aspect-ratio:4/5;overflow:hidden;background:linear-gradient(150deg,#241d15,#15120d);position:relative}
+  .spec-figure .frame img{width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--ease)}
+  .spec-figure:hover .frame img{transform:scale(1.05)}
+  .spec-row{display:flex;gap:20px;align-items:baseline;padding:18px 0;border-bottom:1px solid var(--line-soft)}
+  .spec-row:first-child{border-top:1px solid var(--line-soft)}
+  .spec-row-main{flex:1;min-width:0}
+  .spec-row .k{font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--amber)}
+  .spec-row h3{font-size:22px;margin:6px 0}
+  .spec-row p{color:var(--muted);font-size:14px;max-width:46ch}
+  .spec-price{font-family:'Fraunces',serif;font-style:italic;font-size:21px;color:var(--amber-bright);white-space:nowrap}
+
+  /* MENU — two column */
+  .menu{background:var(--bg-2)}
+  .menu-layout{display:grid;grid-template-columns:300px 1fr;gap:clamp(36px,5vw,78px);align-items:start}
+  .menu-aside{position:sticky;top:92px}
+  .menu-aside h2{margin:14px 0 6px}
+  .menu-aside .note{color:var(--muted);font-size:14px;margin-bottom:22px}
+  .vtabs{display:flex;flex-direction:column}
+  .vtab{text-align:left;background:none;border:0;border-bottom:1px solid var(--line-soft);color:var(--ivory-dim);font-family:'Jost';font-size:14px;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;padding:13px 0;display:flex;justify-content:space-between;align-items:center;transition:.35s var(--ease)}
+  .vtab:hover{color:var(--ivory);padding-left:6px}
+  .vtab.active{color:var(--amber-bright)}
+  .vtab .dot{width:5px;height:5px;border-radius:50%;background:var(--amber);opacity:0;transition:.35s}
+  .vtab.active .dot{opacity:1}
+  .menu-aside .aside-img{margin-top:28px;aspect-ratio:3/4;overflow:hidden;position:relative;background:linear-gradient(150deg,#241d15,#15120d)}
+  .menu-aside .aside-img img{width:100%;height:100%;object-fit:cover}
+  .cat-note{color:var(--muted);font-style:italic;font-family:'Fraunces',serif;font-size:16px;margin-bottom:24px}
+  .m-item{display:flex;gap:22px;align-items:baseline;padding:20px 0;border-bottom:1px solid var(--line-soft);transition:padding .4s var(--ease)}
+  .m-item:first-child{border-top:1px solid var(--line-soft)}
+  .m-item:hover{padding-left:8px}
+  .m-main{flex:1;min-width:0}
+  .m-name{font-family:'Fraunces',serif;font-size:21px;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;line-height:1.2}
+  .m-name .meta{font-family:'Jost';font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+  .m-name .vg{font-family:'Jost';font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:#9DBE93;border:1px solid rgba(157,190,147,.4);padding:2px 8px;border-radius:999px}
+  .m-desc{color:var(--muted);font-size:14px;margin-top:7px;max-width:64ch}
+  .m-price{font-family:'Fraunces',serif;font-style:italic;font-size:21px;color:var(--amber-bright);white-space:nowrap}
+  .spice{display:inline-flex;gap:3px;align-items:center;margin-left:4px}
+  .spice i{width:16px;height:3px;border-radius:2px;background:var(--line)}.spice i.on{background:var(--amber)}
+  .extras-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:0 50px}
+  .extra-row{display:flex;align-items:baseline;gap:14px;padding:14px 0;border-bottom:1px solid var(--line-soft)}
+  .extra-row .nm{font-family:'Fraunces',serif;font-size:17px}.extra-row .dots{flex:1;border-bottom:1px dotted var(--line);transform:translateY(-6px)}
+  .extra-row .px{font-family:'Fraunces',serif;font-style:italic;color:var(--amber-bright)}
+  .heat-legend{display:flex;gap:22px;flex-wrap:wrap;margin-bottom:28px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+  .heat-legend span{display:inline-flex;align-items:center;gap:8px}.heat-legend i{width:18px;height:3px;border-radius:2px;background:var(--amber)}
+
+  /* DELIVERY */
+  .delivery{background:var(--bg)}
+  .delivery-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(34px,5vw,76px);align-items:center}
+  .delivery-intro p{color:var(--ivory-dim);max-width:42ch}
+  .delivery-cards{display:flex;flex-direction:column;gap:14px}
+  .del-card{--brand:var(--amber);position:relative;display:flex;align-items:center;gap:16px;border:1px solid var(--line);padding:22px 26px 22px 30px;transition:.45s var(--ease);background:transparent}
+  .del-card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--brand);transition:width .45s var(--ease)}
+  .del-card:hover{border-color:var(--brand);transform:translateY(-3px)}
+  .del-card:hover::before{width:7px}
+  .del-card.wolt{--brand:#00C2E8}
+  .del-card.efood{--brand:#EE2A39}
+  .del-info{display:flex;flex-direction:column;gap:3px}
+  .del-k{font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+  .del-name{font-family:'Fraunces',serif;font-size:26px;line-height:1}
+  .del-arr{margin-left:auto;font-size:20px;color:var(--brand);transition:transform .45s var(--ease)}
+  .del-card:hover .del-arr{transform:translateX(6px)}
+  @media(max-width:900px){.delivery-grid{grid-template-columns:1fr;gap:32px}}
+
+  /* EVENTS — split, clean image */
+  .events-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(34px,5vw,72px);align-items:center}
+  .events-media{aspect-ratio:5/4;overflow:hidden;position:relative;background:linear-gradient(150deg,#241d15,#15120d)}
+  .events-media img{width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--ease)}
+  .events-media:hover img{transform:scale(1.05)}
+  .events-text h2{margin:18px 0 20px}
+  .events-text p{color:var(--ivory-dim);margin-bottom:30px;max-width:46ch}
+
+  /* GALLERY — denser */
+  .g-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:40px}
+  .g-grid{display:grid;grid-template-columns:repeat(12,1fr);grid-auto-rows:128px;gap:14px}
+  .g-item{position:relative;overflow:hidden;background:linear-gradient(150deg,#241d15,#15120d)}
+  .g-item img{width:100%;height:100%;object-fit:cover;transition:transform 1.3s var(--ease)}
+  .g-item:hover img{transform:scale(1.06)}
+  .g-item .ph-note{display:flex}
+  .g-item .cap{position:absolute;left:0;right:0;bottom:0;padding:14px 16px;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--ivory);background:linear-gradient(transparent,rgba(16,13,9,.8));opacity:0;transform:translateY(8px);transition:.5s var(--ease)}
+  .g-item:hover .cap{opacity:1;transform:none}
+  .g-a{grid-column:span 5;grid-row:span 3}
+  .g-b{grid-column:span 4;grid-row:span 3}
+  .g-c{grid-column:span 3;grid-row:span 3}
+  .g-d{grid-column:span 4;grid-row:span 3}
+  .g-e{grid-column:span 4;grid-row:span 3}
+  .g-f{grid-column:span 4;grid-row:span 3}
+
+  /* CONTACT */
+  .contact{background:var(--bg-2)}
+  .contact-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(38px,5vw,80px);align-items:start}
+  .resv h2{margin:14px 0 28px}
+  .field{margin-bottom:18px}
+  .field label{display:block;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:9px}
+  .field input,.field select{width:100%;background:transparent;border:0;border-bottom:1px solid var(--line);color:var(--ivory);font-family:'Jost';font-size:16px;font-weight:300;padding:10px 0;transition:border-color .4s}
+  .field input::placeholder{color:#5f574b}
+  .field input:focus,.field select:focus{outline:none;border-color:var(--amber)}
+  .field select{cursor:pointer}.field select option{background:#1a1611;color:var(--ivory)}
+  .field.two{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+  .resv-msg{display:none;margin-top:6px;padding:16px 18px;border:1px solid rgba(198,138,78,.4);background:rgba(198,138,78,.08);color:var(--ivory);font-size:14.5px;font-family:'Fraunces',serif;font-style:italic}
+  .resv-msg.show{display:block}
+  .resv .note{font-size:13px;color:var(--muted);margin-top:14px}
+  .info .blk{padding:24px 0;border-top:1px solid var(--line)}.info .blk:first-child{border-top:0;padding-top:0}
+  .info h4{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--amber);margin-bottom:14px;font-weight:500}
+  .hrow{display:flex;justify-content:space-between;font-size:14.5px;padding:6px 0;color:var(--ivory-dim)}
+  .hrow.today{color:var(--ivory)}.hrow.today .d{color:var(--amber-bright)}
+  .hrow .pill{font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;border:1px solid var(--line);padding:2px 8px;margin-left:10px;border-radius:999px;color:var(--muted)}
+  .cline{display:flex;gap:13px;align-items:flex-start;font-size:15px;color:var(--ivory-dim);margin-bottom:13px;line-height:1.5}
+  .cline a:hover{color:var(--amber-bright)}.cline svg{flex:none;margin-top:3px}
+  .socials{display:flex;gap:12px;margin-top:4px}
+  .socials a{width:42px;height:42px;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;transition:.4s var(--ease)}
+  .socials a:hover{border-color:var(--amber);color:var(--amber-bright);transform:translateY(-3px)}
+  .map{margin-top:22px;border:1px solid var(--line);line-height:0}
+  .map iframe{width:100%;height:240px;border:0;filter:grayscale(.4) contrast(.95) brightness(.9)}
+
+  /* NEWSLETTER */
+  .news{background:var(--bg)}
+  .news-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,5vw,70px);align-items:center}
+  .news-grid h2{margin:14px 0 14px}
+  .news-grid p{color:var(--ivory-dim);max-width:42ch}
+  .news form{display:flex;border-bottom:1px solid var(--line);max-width:460px}
+  .news input{flex:1;background:transparent;border:0;color:var(--ivory);font-family:'Jost';font-size:16px;padding:14px 4px}
+  .news input:focus{outline:none}
+  .news button{background:none;border:0;color:var(--amber-bright);font-family:'Jost';letter-spacing:.1em;text-transform:uppercase;font-size:13px;cursor:pointer;padding:0 8px}
+  .news .ok{color:var(--amber-bright);font-style:italic;font-family:'Fraunces',serif;margin-top:14px;min-height:1.3em}
+
+  /* FOOTER */
+  footer{padding:clamp(54px,6vw,88px) 0 36px;border-top:1px solid var(--line)}
+  .foot-top{display:grid;grid-template-columns:1.5fr 1fr 1fr 1.2fr;gap:36px;margin-bottom:52px}
+  .foot-brand .wordmark{font-size:28px}
+  .foot-brand p{color:var(--muted);font-size:14px;margin-top:14px;max-width:32ch}
+  .foot-col h5{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--amber);margin-bottom:16px;font-weight:500}
+  .foot-col a,.foot-col p{display:block;color:var(--ivory-dim);font-size:14.5px;margin-bottom:10px;transition:color .3s}
+  .foot-col a:hover{color:var(--amber-bright)}
+  .foot-bottom{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;padding-top:24px;border-top:1px solid var(--line-soft);color:var(--muted);font-size:12.5px}
+
+  /* MOBILE MENU */
+  .mobile{position:fixed;inset:0;z-index:90;background:var(--bg);transform:translateY(-100%);transition:transform .6s var(--ease);display:flex;flex-direction:column;padding:28px clamp(18px,5vw,48px)}
+  .mobile.open{transform:none}
+  .mobile-top{display:flex;justify-content:space-between;align-items:center}
+  .mobile .x{background:none;border:0;color:var(--ivory);font-size:32px;cursor:pointer;line-height:1}
+  .mobile nav{margin:auto 0;display:flex;flex-direction:column;gap:4px}
+  .mobile nav a{font-family:'Fraunces',serif;font-size:clamp(32px,8vw,54px)}
+  .mobile nav a:hover{color:var(--amber-bright);font-style:italic}
+  .mobile .m-foot{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+
+  @media(max-width:1040px){
+    .hero-grid{grid-template-columns:1fr 1fr}
+    .menu-layout{grid-template-columns:260px 1fr}
+  }
+  @media(max-width:900px){
+    .about-grid,.spec-grid,.events-grid,.contact-grid,.news-grid{grid-template-columns:1fr;gap:42px}
+    .spec-figure,.events-media{max-width:520px}
+    .about-text{order:2}.about-figs{order:1}
+    .menu-layout{grid-template-columns:1fr;gap:30px}
+    .menu-aside{position:static}
+    .menu-aside .aside-img{display:none}
+    .vtabs{flex-direction:row;flex-wrap:wrap;gap:8px 18px}
+    .vtab{border-bottom:0;padding:6px 0}.vtab .dot{display:none}
+    .foot-top{grid-template-columns:1fr 1fr}
+  }
+  @media(max-width:760px){
+    .nav-links,.nav-right .nav-cta,.nav-right .lang{display:none}
+    .burger{display:flex}
+    .hero-grid{grid-template-columns:1fr}
+    .hero-media{min-height:62vh;order:-1}
+    .hero-text{min-height:auto;padding-top:120px}
+    .hero-meta{gap:24px}
+    .g-grid{grid-template-columns:repeat(2,1fr);grid-auto-rows:150px}
+    .g-a,.g-b,.g-c,.g-d,.g-e,.g-f{grid-column:span 1;grid-row:span 2}.g-a{grid-column:span 2}
+    .field.two{grid-template-columns:1fr;gap:0}
+    .foot-top{grid-template-columns:1fr}
+  }
+  @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.hero h1 .reveal-line i{transform:none}}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<header class="nav" id="nav">
+  <a href="#top" class="wordmark">Pueblo&nbsp;<b>Chido</b></a>
+  <div class="nav-c">
+    <nav class="nav-links">
+      <a href="#about" data-en="The House" data-el="Το Στέκι">The House</a>
+      <a href="#menu" data-en="Menu" data-el="Μενού">Menu</a><a href="#delivery" data-en="Delivery" data-el="Delivery">Delivery</a>
+      <a href="#gallery" data-en="Gallery" data-el="Εικόνες">Gallery</a>
+      <a href="#events" data-en="Events" data-el="Εκδηλώσεις">Events</a>
+      <a href="#contact" data-en="Visit" data-el="Επίσκεψη">Visit</a>
+    </nav>
+    <div class="nav-right">
+      <div class="lang"><button data-lang="en" class="active">EN</button><span>/</span><button data-lang="el">ΕΛ</button></div>
+      <a href="#contact" class="nav-cta" data-en="Reserve" data-el="Κράτηση">Reserve</a>
+      <button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<!-- MOBILE -->
+<div class="mobile" id="mobile">
+  <div class="mobile-top"><span class="wordmark">Pueblo <b>Chido</b></span><button class="x" id="closeMenu" aria-label="Close">×</button></div>
+  <nav>
+    <a href="#about" data-en="The House" data-el="Το Στέκι">The House</a>
+    <a href="#menu" data-en="Menu" data-el="Μενού">Menu</a><a href="#delivery" data-en="Delivery" data-el="Delivery">Delivery</a>
+    <a href="#gallery" data-en="Gallery" data-el="Εικόνες">Gallery</a>
+    <a href="#events" data-en="Events" data-el="Εκδηλώσεις">Events</a>
+    <a href="#contact" data-en="Visit" data-el="Επίσκεψη">Visit</a>
+  </nav>
+  <div class="m-foot">
+    <a href="#contact" class="btn btn-amber" data-en="Reserve a table" data-el="Κάνε κράτηση">Reserve a table</a>
+    <div class="lang"><button data-lang="en" class="active">EN</button><span>/</span><button data-lang="el">ΕΛ</button></div>
+  </div>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="hero-grid">
+    <div class="hero-text">
+      <div class="eyebrow"><span class="ln"></span><span class="label" data-en="Kifisiá · Athens" data-el="Κηφισιά · Αθήνα">Kifisiá · Athens</span></div>
+      <h1><span class="reveal-line"><i>Pueblo</i></span><span class="reveal-line"><i class="it">Chido</i></span></h1>
+      <p class="sub" data-en="A destination Mexican &amp; Latin American kitchen — slow-fire cooking, prime cuts and a dynamite salsa bar, beneath a canopy of green and warm light." data-el="Ένας προορισμός μεξικάνικης &amp; λατινοαμερικάνικης κουζίνας — μαγείρεμα σε αργή φωτιά, εκλεκτές κοπές κι ένα εκρηκτικό salsa bar, κάτω από έναν θόλο πρασινάδας και ζεστού φωτός.">A destination Mexican &amp; Latin American kitchen — slow-fire cooking, prime cuts and a dynamite salsa bar, beneath a canopy of green and warm light.</p>
+      <div class="hero-cta">
+        <a href="#contact" class="btn btn-amber" data-en="Reserve a table" data-el="Κάνε κράτηση">Reserve a table <span class="arr">→</span></a>
+        <a href="#menu" class="btn btn-line" data-en="Explore the menu" data-el="Δες το μενού">Explore the menu</a>
+      </div>
+      <div class="hero-meta">
+        <div><span class="k" data-en="Open" data-el="Ανοιχτά">Open</span><span class="v" data-en="Mon – Sun" data-el="Δευτ – Κυρ">Mon – Sun</span></div>
+        <div><span class="k" data-en="Find us" data-el="Διεύθυνση">Find us</span><span class="v" data-en="Kolokotroni 37, Kifisiá" data-el="Κολοκοτρώνη 37, Κηφισιά">Kolokotroni 37, Kifisiá</span></div>
+        <div><span class="k" data-en="Call" data-el="Τηλέφωνο">Call</span><span class="v">+30 21 0808 9050</span></div>
+      </div>
+    </div>
+    <div class="hero-media">
+      <img src="assets/hero.jpg" alt="Pueblo Chido at dusk" onerror="this.style.display='none'"/>
+      <div class="hero-badge">Cocina Latinoamericana</div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="section" id="about">
+  <div class="wrap about-grid">
+    <div class="about-text">
+      <span class="label reveal">The House</span>
+      <h2 class="h2 reveal" data-delay="1" data-en="A corner of México, <em>rooted</em> in Kifisiá" data-el="Μια γωνιά του Μεξικού, <em>ριζωμένη</em> στην Κηφισιά">A corner of México, <em>rooted</em> in Kifisiá</h2>
+      <p class="reveal" data-delay="2" data-en="“Pueblo Chido” means “a cool little town”. Step off Kolokotroni street and the city falls away — hanging greenery, terracotta walls, low lantern light and the quiet glow of a hand-bent neon sign." data-el="«Pueblo Chido» σημαίνει «ένα ωραίο χωριουδάκι». Μόλις αφήσεις την Κολοκοτρώνη πίσω σου, η πόλη εξαφανίζεται — κρεμαστή πρασινάδα, τοίχοι terracotta, χαμηλό φως από φαναράκια και η ήσυχη λάμψη ενός χειροποίητου neon.">“Pueblo Chido” means “a cool little town”. Step off Kolokotroni street and the city falls away — hanging greenery, terracotta walls, low lantern light and the quiet glow of a hand-bent neon sign.</p>
+      <p class="reveal" data-delay="2" data-en="Our kitchen works over slow fire — cochinita pibil cooked for hours, Black Angus cortes on the spit, tacos pressed to order — and a salsa bar that travels from gentle to pure dinamita." data-el="Η κουζίνα μας δουλεύει σε αργή φωτιά — cochinita pibil ψημένη για ώρες, cortes Black Angus στη σούβλα, tacos τη στιγμή — κι ένα salsa bar που πάει από το απαλό στο σκέτο dinamita.">Our kitchen works over slow fire — cochinita pibil cooked for hours, Black Angus cortes on the spit, tacos pressed to order — and a salsa bar that travels from gentle to pure dinamita.</p>
+      <div class="stats reveal" data-delay="3">
+        <div class="stat"><div class="num" data-count="30" data-suffix="+">30</div><div class="cap" data-en="Dishes &amp; tacos" data-el="Πιάτα &amp; tacos">Dishes &amp; tacos</div></div>
+        <div class="stat"><div class="num" data-count="5">5</div><div class="cap" data-en="Dynamite salsas" data-el="Σάλτσες dinamitas">Dynamite salsas</div></div>
+        <div class="stat"><div class="num" data-count="7">7</div><div class="cap" data-en="Nights a week" data-el="Βράδια / εβδομάδα">Nights a week</div></div>
+      </div>
+    </div>
+    <div class="about-figs reveal" data-delay="1">
+      <figure class="f big"><img src="assets/about.jpg" alt="The neon wall" onerror="this.style.display='none';this.closest('.f').querySelector('.ph-note').style.display='flex'"/><div class="ph-note">assets/about.jpg</div></figure>
+      <figure class="f s"><img src="assets/gallery-6.jpg" alt="Dining room" onerror="this.style.display='none';this.closest('.f').querySelector('.ph-note').style.display='flex'"/><div class="ph-note">assets/gallery-6.jpg</div></figure>
+      <figure class="f s"><img src="assets/gallery-5.jpg" alt="The bar" onerror="this.style.display='none';this.closest('.f').querySelector('.ph-note').style.display='flex'"/><div class="ph-note">assets/gallery-5.jpg</div></figure>
+    </div>
+  </div>
+</section>
+
+<!-- SPECIALITIES -->
+<section class="section spec" style="padding-top:0">
+  <div class="wrap spec-grid">
+    <div class="spec-figure reveal">
+      <div class="frame"><img src="assets/spec.jpg" alt="Signature plates" onerror="this.style.display='none';this.closest('.frame').querySelector('.ph-note').style.display='flex'"/><div class="ph-note">assets/spec.jpg</div></div>
+    </div>
+    <div class="spec-text">
+      <span class="label reveal">La Especialidad</span>
+      <h2 class="h2 reveal" data-delay="1" data-en="Signature <em>plates</em>" data-el="Πιάτα <em>υπογραφής</em>" style="margin:16px 0 18px">Signature <em>plates</em></h2>
+      <p class="lead reveal" data-delay="2" data-en="The dishes the table is built around — slow fire, the grill and the sea." data-el="Τα πιάτα γύρω από τα οποία στήνεται το τραπέζι — αργή φωτιά, σχάρα και θάλασσα." style="margin-bottom:26px">The dishes the table is built around — slow fire, the grill and the sea.</p>
+      <div class="spec-list" id="sigList"></div>
+      <a href="#menu" class="link-underline reveal" data-delay="2" data-en="See full menu →" data-el="Όλο το μενού →" style="margin-top:28px;display:inline-flex">See full menu →</a>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section class="section menu" id="menu">
+  <div class="wrap menu-layout">
+    <aside class="menu-aside">
+      <span class="label reveal">La Carta</span>
+      <h2 class="h2 reveal" data-delay="1" data-en="The <em>Menu</em>" data-el="Το <em>Μενού</em>">The <em>Menu</em></h2>
+      <p class="note reveal" data-delay="2" data-en="Choose a section." data-el="Διάλεξε κατηγορία.">Choose a section.</p>
+      <div class="vtabs" id="tabs"></div>
+      <div class="aside-img reveal" data-delay="2"><img src="assets/gallery-2.jpg" alt="" onerror="this.style.display='none'"/></div>
+    </aside>
+    <div class="menu-panel" id="menuPanel"></div>
+  </div>
+</section>
+
+<!-- DELIVERY -->
+<section class="section delivery" id="delivery">
+  <div class="wrap delivery-grid">
+    <div class="delivery-intro reveal">
+      <span class="label">A Domicilio</span>
+      <h2 class="h2" data-en="Order <em>in</em>" data-el="Παράγγειλε <em>online</em>" style="margin:14px 0 18px">Order <em>in</em></h2>
+      <p class="lead" data-en="Can't make it to Kifisiá tonight? Get Pueblo Chido delivered to your door — choose your platform below." data-el="Δεν προλαβαίνεις στην Κηφισιά απόψε; Πάρε Pueblo Chido στην πόρτα σου — διάλεξε πλατφόρμα παρακάτω.">Can't make it to Kifisiá tonight? Get Pueblo Chido delivered to your door — choose your platform below.</p>
+    </div>
+    <div class="delivery-cards reveal" data-delay="1">
+      <a class="del-card wolt" href="https://wolt.com/en/grc/athens/restaurant/pueblo-chido-cocina-mexicana-kifisia" target="_blank" rel="noopener">
+        <span class="del-info"><span class="del-k" data-en="Order on" data-el="Παράγγειλε από">Order on</span><span class="del-name">Wolt</span></span>
+        <span class="del-arr">→</span>
+      </a>
+      <a class="del-card efood" href="https://www.e-food.gr/delivery/kifisia/pueblo-chido-6812516" target="_blank" rel="noopener">
+        <span class="del-info"><span class="del-k" data-en="Order on" data-el="Παράγγειλε από">Order on</span><span class="del-name">e&#8209;food</span></span>
+        <span class="del-arr">→</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- EVENTS -->
+<section class="section" id="events">
+  <div class="wrap events-grid">
+    <div class="events-media reveal"><img src="assets/events.jpg" alt="Private events at Pueblo Chido" onerror="this.style.display='none';this.closest('.events-media').querySelector('.ph-note').style.display='flex'"/><div class="ph-note">assets/events.jpg</div></div>
+    <div class="events-text reveal" data-delay="1">
+      <span class="label">Reservados &amp; Fiestas</span>
+      <h2 class="h2" data-en="Take the whole <em>cantina</em>" data-el="Κλείσε όλη την <em>cantina</em>">Take the whole <em>cantina</em></h2>
+      <p data-en="Birthdays, company dinners, long celebrations under the greenery. Tell us the occasion and we'll build a sharing feast and drinks around your table — from intimate groups to full buy-outs." data-el="Γενέθλια, εταιρικά δείπνα, μεγάλες γιορτές κάτω από την πρασινάδα. Πες μας την αφορμή κι εμείς στήνουμε ένα τραπέζι για μοίρασμα με ποτά γύρω σου — από μικρές παρέες μέχρι ολόκληρο buy-out.">Birthdays, company dinners, long celebrations under the greenery. Tell us the occasion and we'll build a sharing feast and drinks around your table — from intimate groups to full buy-outs.</p>
+      <a href="#contact" class="btn btn-amber" data-en="Plan an event" data-el="Οργάνωσε εκδήλωση">Plan an event <span class="arr">→</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="section" id="gallery">
+  <div class="wrap">
+    <div class="g-head">
+      <div>
+        <span class="label reveal">La Vibra</span>
+        <h2 class="h2 reveal" data-delay="1" data-en="Inside the <em>room</em>" data-el="Μέσα στον <em>χώρο</em>" style="margin-top:14px">Inside the <em>room</em></h2>
+      </div>
+      <p class="muted reveal" data-delay="2" style="max-width:30ch;font-size:14px" data-en="Jungle ceilings, neon nights, the blue-tile bar." data-el="Ζούγκλα στο ταβάνι, neon βραδιές, το μπλε bar.">Jungle ceilings, neon nights, the blue-tile bar.</p>
+    </div>
+    <div class="g-grid" id="gGrid"></div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="section contact" id="contact">
+  <div class="wrap contact-grid">
+    <div class="resv reveal">
+      <span class="label">Reservaciones</span>
+      <h2 class="h2" data-en="Reserve a <em>table</em>" data-el="Κλείσε <em>τραπέζι</em>">Reserve a <em>table</em></h2>
+      <form id="resvForm" novalidate>
+        <div class="field"><label data-en="Full name" data-el="Ονοματεπώνυμο">Full name</label><input type="text" name="name" required data-en-ph="Your name" data-el-ph="Το όνομά σου"/></div>
+        <div class="field two">
+          <div><label data-en="Date" data-el="Ημερομηνία">Date</label><input type="date" name="date" required/></div>
+          <div><label data-en="Time" data-el="Ώρα">Time</label><input type="time" name="time" value="20:30" required/></div>
+        </div>
+        <div class="field two">
+          <div><label data-en="Guests" data-el="Άτομα">Guests</label><select name="guests"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option value="9+">9+</option></select></div>
+          <div><label data-en="Phone" data-el="Τηλέφωνο">Phone</label><input type="tel" name="phone" required data-en-ph="+30 …" data-el-ph="+30 …"/></div>
+        </div>
+        <div class="field"><label data-en="Occasion (optional)" data-el="Αφορμή (προαιρετικό)">Occasion (optional)</label><input type="text" name="occasion" data-en-ph="Birthday, anniversary, just dinner…" data-el-ph="Γενέθλια, επέτειος, απλώς δείπνο…"/></div>
+        <button type="submit" class="btn btn-amber" style="width:100%;justify-content:center" data-en="Request reservation" data-el="Ζήτησε κράτηση">Request reservation <span class="arr">→</span></button>
+        <div class="resv-msg" id="resvMsg"></div>
+        <p class="note" data-en="We confirm every booking by phone. For same-day tables, please call us directly." data-el="Επιβεβαιώνουμε κάθε κράτηση τηλεφωνικά. Για αυθημερόν τραπέζι, καλέστε μας απευθείας.">We confirm every booking by phone. For same-day tables, please call us directly.</p>
+      </form>
+    </div>
+    <div class="info reveal" data-delay="1">
+      <div class="blk"><h4 data-en="Hours" data-el="Ώρες">Hours</h4><div id="hours"></div></div>
+      <div class="blk">
+        <h4 data-en="Find us" data-el="Πού θα μας βρεις">Find us</h4>
+        <div class="cline"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#C68A4E" stroke-width="1.5"><path d="M21 10c0 7-9 12-9 12s-9-5-9-12a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg><a href="https://maps.google.com/maps?q=Pueblo+Chido+Kifisia" target="_blank" rel="noopener" data-en="Kolokotroni 37, Kifisiá 145 62" data-el="Κολοκοτρώνη 37, Κηφισιά 145 62">Kolokotroni 37, Kifisiá 145 62</a></div>
+        <div class="cline"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#C68A4E" stroke-width="1.5"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.13.96.36 1.9.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0122 16.92z"/></svg><a href="tel:+302108089050">+30 21 0808 9050</a></div>
+        <div class="cline"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#C68A4E" stroke-width="1.5"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 7l-10 6L2 7"/></svg><a href="https://www.instagram.com/pueblo_chido_kifisia/" target="_blank" rel="noopener">@pueblo_chido_kifisia</a></div>
+        <div class="socials">
+          <a href="https://www.instagram.com/pueblo_chido_kifisia/" target="_blank" rel="noopener" aria-label="Instagram"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
+          <a href="https://www.facebook.com/p/Pueblo-Chido-Kifisia-100094518327906/" target="_blank" rel="noopener" aria-label="Facebook"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M14 9h3V6h-3c-2.2 0-4 1.8-4 4v2H7v3h3v7h3v-7h3l1-3h-4v-2c0-.6.4-1 1-1z"/></svg></a>
+          <a href="tel:+302108089050" aria-label="Call"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.13.96.36 1.9.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0122 16.92z"/></svg></a>
+        </div>
+      </div>
+      <div class="blk"><div class="map"><iframe title="Map" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Kolokotroni%2037%20Kifisia%20Pueblo%20Chido&output=embed"></iframe></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section class="section news">
+  <div class="wrap news-grid">
+    <div class="reveal">
+      <span class="label">La Lista</span>
+      <h2 class="h2" data-en="Stay on the <em>list</em>" data-el="Μείνε στη <em>λίστα</em>">Stay on the <em>list</em></h2>
+      <p data-en="Tasting nights, new salsas, seasonal cortes and the occasional last-minute table." data-el="Βραδιές γευσιγνωσίας, νέες σάλτσες, εποχικά cortes και πού και πού ένα last-minute τραπέζι.">Tasting nights, new salsas, seasonal cortes and the occasional last-minute table.</p>
+    </div>
+    <div class="reveal" data-delay="1">
+      <form id="newsForm" novalidate>
+        <input type="email" name="email" required data-en-ph="your@email.com" data-el-ph="το@email.σου"/>
+        <button type="submit" data-en="Join" data-el="Εγγραφή">Join</button>
+      </form>
+      <div class="ok" id="newsOk"></div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <span class="wordmark">Pueblo <b>Chido</b></span>
+        <p data-en="Cocina latinoamericana. Slow fire, prime produce, warm rooms — in the heart of Kifisiá." data-el="Cocina latinoamericana. Αργή φωτιά, εκλεκτές πρώτες ύλες, ζεστοί χώροι — στην καρδιά της Κηφισιάς.">Cocina latinoamericana. Slow fire, prime produce, warm rooms — in the heart of Kifisiá.</p>
+      </div>
+      <div class="foot-col">
+        <h5 data-en="Explore" data-el="Πλοήγηση">Explore</h5>
+        <a href="#about" data-en="The House" data-el="Το Στέκι">The House</a>
+        <a href="#menu" data-en="Menu" data-el="Μενού">Menu</a><a href="#delivery" data-en="Delivery" data-el="Delivery">Delivery</a>
+        <a href="#gallery" data-en="Gallery" data-el="Εικόνες">Gallery</a>
+        <a href="#events" data-en="Events" data-el="Εκδηλώσεις">Events</a>
+        <a href="#contact" data-en="Reserve" data-el="Κράτηση">Reserve</a>
+      </div>
+      <div class="foot-col">
+        <h5 data-en="Visit" data-el="Επίσκεψη">Visit</h5>
+        <p data-en="Kolokotroni 37, Kifisiá 145 62" data-el="Κολοκοτρώνη 37, Κηφισιά 145 62">Kolokotroni 37, Kifisiá 145 62</p>
+        <a href="tel:+302108089050">+30 21 0808 9050</a>
+        <a href="https://www.instagram.com/pueblo_chido_kifisia/" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://www.facebook.com/p/Pueblo-Chido-Kifisia-100094518327906/" target="_blank" rel="noopener">Facebook</a>
+      </div>
+      <div class="foot-col">
+        <h5 data-en="Hours" data-el="Ώρες">Hours</h5>
+        <p data-en="Mon – Fri · 18:00 – 01:00" data-el="Δευτ – Παρ · 18:00 – 01:00">Mon – Fri · 18:00 – 01:00</p>
+        <p data-en="Sat · 13:00 – 02:00" data-el="Σάβ · 13:00 – 02:00">Sat · 13:00 – 02:00</p>
+        <p data-en="Sun · 13:00 – 00:00" data-el="Κυρ · 13:00 – 00:00">Sun · 13:00 – 00:00</p>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span data-en="© 2026 Pueblo Chido · Kifisiá, Athens" data-el="© 2026 Pueblo Chido · Κηφισιά, Αθήνα">© 2026 Pueblo Chido · Kifisiá, Athens</span>
+      <span>Cocina Latinoamericana</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+const TICKER=["Cochinita Pibil","Black Angus Cortes","Tacos al momento","Salsas Dinamitas","Margaritas","Paella Chido","Mezcal"];
+const SIGS=[
+  {k_en:"Slow fire",k_el:"Αργή φωτιά",n:"Cochinita Pibil",p:"38€",en:"Pork neck cooked for hours in achiote & citrus, pickles, flour tortillas.",el:"Χοιρινός λαιμός ψημένος ώρες σε achiote & εσπεριδοειδή, πίκλες, flour tortillas."},
+  {k_en:"From the spit",k_el:"Από τη σούβλα",n:"Pueblo Chido's Short Ribs",p:"70€",en:"800gr Black Angus short ribs, chimichurri, pico de gallo, arroz castaño.",el:"800gr Black Angus short ribs, chimichurri, pico de gallo, arroz castaño."},
+  {k_en:"From the sea",k_el:"Από τη θάλασσα",n:"Tacos Camarones",p:"13€",en:"Chipotle corn tortilla, crispy prawn, pickled mango, chipotle mayo.",el:"Chipotle corn tortilla, τραγανή γαρίδα, πίκλα μάνγκο, μαγιονέζα chipotle."},
+];
+const MENU=[
+  {id:"platos",en:"Sharing Platos",el:"Για Μοίρασμα",note_en:"Big plates, made for the middle of the table.",note_el:"Μεγάλα πιάτα, για τη μέση του τραπεζιού.",items:[
+    {n:"Antichucos de Pollo",meta:"4 pcs",p:"18,5",en:"Spicy chicken thigh sticks, tortillas, marinated red cabbage, sour cream, aji amarillo.",el:"Spicy μπούτι κοτόπουλο σε sticks, tortillas, μαριναρισμένο μωβ λάχανο, sour cream, σάλτσα aji amarillo."},
+    {n:"Pollo Macho Espetada",meta:"400gr",p:"28",en:"Skewered chicken thigh, aji rocoto, baby potatoes, red chimichurri.",el:"Μπούτι κοτόπουλο σε σούβλα, aji rocoto, πατάτες baby, red chimichurri."},
+    {n:"Fajitas Alambre",p:"24,5",en:"Chicken fajitas, bacon, peppers, onion, cheddar mix, tortillas (x6), pico de gallo, sour cream, guacamole, salsa enchilada.",el:"Κοτόπουλο fajitas, μπέικον, πιπεριά, κρεμμύδι, cheddar mix, tortillas (x6), pico de gallo, sour cream, guacamole, salsa enchilada."},
+    {n:"Paella Chido",p:"32",en:"Prawns, chicken, chorizo, bomba rice, tomato, saffron.",el:"Γαρίδες, κοτόπουλο, chorizo, ρύζι bomba, τομάτα, σαφράν."},
+    {n:"Platos de Cochinita Pibil",meta:"600gr",p:"38",en:"Slow-cooked pork neck, achiote & citrus marinade, pickled radish & cucumber, flour tortilla (x6).",el:"Σιγομαγειρεμένος χοιρινός λαιμός, μαρινάδα achiote & εσπεριδοειδή, πίκλα ραπανάκι & αγγούρι, flour tortilla (x6)."},
+  ]},
+  {id:"cortes",en:"Cortes de Ternera",el:"Κρέατα",note_en:"Prime Black Angus, on the fire.",note_el:"Εκλεκτό Black Angus, στη φωτιά.",items:[
+    {n:"Picaña",meta:"250gr",p:"42",en:"Black Angus U.S.A. picanha, baby potatoes, chimichurri.",el:"Picanha Black Angus U.S.A., πατάτες baby, σάλτσα chimichurri."},
+    {n:"Ribeye",meta:"300gr",p:"46",en:"Black Angus Uruguay ribeye, baby potatoes, yakiniku salsa.",el:"Ribeye Black Angus Uruguay, πατάτες baby, σάλτσα yakiniku."},
+    {n:"Churrasco Flap Steak",meta:"400gr",p:"52",en:"Skewered Black Angus U.S.A. flap steak, baby potatoes, chimichurri.",el:"Flap steak Black Angus U.S.A. σε σούβλα, πατάτες baby, σάλτσα chimichurri."},
+    {n:"Pueblo Chido's Short Ribs",meta:"800gr · bone in",p:"70",en:"Slow-cooked Black Angus short ribs, flour tortilla (x6), chimichurri, pico de gallo, arroz castaño, marinated chopped salad.",el:"Σιγομαγειρεμένα short ribs Black Angus, flour tortilla (x6), chimichurri, pico de gallo, arroz castaño, marinated chopped salad."},
+  ]},
+  {id:"ensaladas",en:"Ensaladas",el:"Σαλάτες",items:[
+    {n:"Negra Tomate Tropicana",p:"15",vg:true,en:"Cherry tomatoes, avocado, mango, pickled onion, coriander, miso-lime dressing, kimchi sesame.",el:"Τοματίνια, αβοκάντο, μάνγκο, πίκλα κρεμμύδι, κόλιανδρο, miso lime dressing, σουσάμι kimchi."},
+    {n:"Pasión",p:"18",vg:true,en:"Lola mix, iceberg, avocado, mango, passion fruit, spicy graviera, pistachio, tostadas, lime vinaigrette.",el:"Lola mix, iceberg, αβοκάντο, μάνγκο, passion fruit, spicy γραβιέρα, φιστίκι, tostadas, vinaigrette lime."},
+    {n:"Taco Cesar",p:"16,5",en:"Roast chicken, bacon, paprika croutons, iceberg & romaine, pickled corn, parmesan, Caesar dressing.",el:"Ψητό κοτόπουλο, μπέικον, κρουτόν πάπρικας, iceberg & romaine, πίκλα καλαμποκιού, παρμεζάνα, Caesar dressing."},
+  ]},
+  {id:"taqueria",en:"Taquería",el:"Taquería",note_en:"Priced per piece (x1).",note_el:"Τιμή ανά τεμάχιο (x1).",items:[
+    {n:"Tacos Suaves Barbacoa de Sinaloa",p:"11,5",en:"Flour tortilla, pulled beef, iceberg, coriander, pickled onion, sour cream, guacamole.",el:"Flour tortilla, pulled beef, iceberg, κόλιανδρος, πίκλα κρεμμύδι, sour cream, guacamole."},
+    {n:"Tacos Gringos Pollo Chipotle",p:"11",en:"Crispy cheese tacos, pulled chicken, coriander, iceberg, pickled onion, sour cream, guacamole.",el:"Crispy cheese tacos, pulled chicken, κόλιανδρος, iceberg, πίκλα κρεμμύδι, sour cream, guacamole."},
+    {n:"Tacos Suaves Camarones",p:"13",en:"Chipotle corn tortilla, crispy prawn, marinated chopped salad, pickled mango, chipotle mayo.",el:"Chipotle corn tortilla, τραγανή γαρίδα, marinated chopped salad, πίκλα μάνγκο, μαγιονέζα chipotle."},
+    {n:"Prima Tacos Suaves Chicharrón",p:"12",en:"Flour tortilla, grilled pork belly, pickled cucumber, radish, lime mayo.",el:"Flour tortilla, πανσέτα σχάρας, πίκλα αγγούρι, ραπανάκι, μαγιονέζα lime."},
+    {n:"Tacos Suaves Berenjena",p:"9,5",vg:true,en:"Spinach corn tortilla, eggplant, tahini, sesame, pico de gallo, lime.",el:"Spinach corn tortilla, μελιτζάνα, ταχίνι, σουσάμι, pico de gallo, lime."},
+    {n:"Prima Tacos Suaves Picaña",p:"10,5",en:"Chipotle corn tortilla, Black Angus picanha, pico de gallo, chimichurri.",el:"Chipotle corn tortilla, picanha Black Angus, pico de gallo, σάλτσα chimichurri."},
+  ]},
+  {id:"siders",en:"Siders",el:"Συνοδευτικά",items:[
+    {n:"Arroz Castaño",p:"4,8",en:"Mexican rice, spices, black bean medley, corn, sour cream, pico de gallo.",el:"Μεξικάνικο ρύζι, μπαχαρικά, medley μαύρα φασόλια, καλαμπόκι, sour cream, pico de gallo."},
+    {n:"Papas Rocas",p:"4,5",en:"Crispy potato 'rocks' in a spice blend.",el:"Τραγανά 'βραχάκια' πατάτας με μείγμα μπαχαρικών."},
+    {n:"Marinated Chopped Salad",p:"4",en:"Marinated red cabbage, carrot, apple, jalapeños.",el:"Μαριναρισμένο μωβ λάχανο, καρότο, μήλο, jalapeños."},
+    {n:"Sweet Potato Sticks",p:"5,5",en:"Fried sweet potato fries.",el:"Τηγανιτές γλυκοπατάτες."},
+    {n:"Elote",p:"5",en:"Corn, butter, fleur de sel.",el:"Καλαμπόκι, βούτυρο, άνθος αλατιού."},
+  ]},
+  {id:"extras",en:"Extras",el:"Extras",type:"grid",items:[
+    {n:"Tortillas x6",p:"3"},{n:"Nachos coconut bowl",p:"4"},{n:"Cheddar Sauce",p:"2,5"},{n:"Sour Cream",p:"2,5"},{n:"Guacamole",p:"3,5"},{n:"Avocado Ranch",p:"3"},{n:"Pico de Gallo",p:"2,5"},
+  ]},
+  {id:"salsas",en:"Salsas Dinamitas",el:"Σάλτσες Dinamitas",type:"spice",note_en:"Salsas & chiles mexicanos — from gentle to explosive.",note_el:"Σάλτσες & chiles mexicanos — από απαλό σε εκρηκτικό.",items:[
+    {n:"Caroline Reaper & Chipotles",kind_en:"salsa",kind_el:"σάλτσα",p:"4,5",heat:4,lvl_en:"Dinamita",lvl_el:"Dinamita"},
+    {n:"Aji Amarillo",kind_en:"salsa",kind_el:"σάλτσα",p:"4",heat:3,lvl_en:"Hot",lvl_el:"Καυτερό"},
+    {n:"Chipotle Adobada",kind_en:"salsa",kind_el:"σάλτσα",p:"3,5",heat:2,lvl_en:"Medium",lvl_el:"Μέτριο"},
+    {n:"Jalapeños Pickled",kind_en:"chiles",kind_el:"chiles",p:"3",heat:2,lvl_en:"Medium",lvl_el:"Μέτριο"},
+    {n:"Chimichurri",kind_en:"salsa",kind_el:"σάλτσα",p:"3,5",heat:1,lvl_en:"Mild",lvl_el:"Ήπιο"},
+  ]},
+];
+const GALLERY=[
+  {c:"g-a",en:"The neon wall",el:"Ο τοίχος neon"},
+  {c:"g-b",en:"Tacos & cocktails",el:"Tacos & cocktails"},
+  {c:"g-c",en:"The garden entrance",el:"Η είσοδος-κήπος"},
+  {c:"g-d",en:"Dinner is served",el:"Ώρα για φαγητό"},
+  {c:"g-e",en:"The blue-tile bar",el:"Το μπλε bar"},
+  {c:"g-f",en:"Jungle ceiling",el:"Ταβάνι-ζούγκλα"},
+];
+const HOURS=[
+  {en:"Monday",el:"Δευτέρα",h:"18:00 – 01:00",dow:1},
+  {en:"Tuesday",el:"Τρίτη",h:"18:00 – 01:00",dow:2},
+  {en:"Wednesday",el:"Τετάρτη",h:"18:00 – 01:00",dow:3},
+  {en:"Thursday",el:"Πέμπτη",h:"18:00 – 01:00",dow:4},
+  {en:"Friday",el:"Παρασκευή",h:"18:00 – 01:00",dow:5},
+  {en:"Saturday",el:"Σάββατο",h:"13:00 – 02:00",dow:6},
+  {en:"Sunday",el:"Κυριακή",h:"13:00 – 00:00",dow:0},
+];
+
+let LANG=localStorage.getItem("pc_lang")||"en";
+let activeCat=MENU[0].id;
+function applyLang(){
+  document.documentElement.lang=LANG;
+  document.querySelectorAll("[data-en]").forEach(el=>{const v=el.getAttribute("data-"+LANG);if(v!=null)el.innerHTML=v;});
+  document.querySelectorAll("[data-en-ph]").forEach(el=>{const v=el.getAttribute("data-"+LANG+"-ph");if(v!=null)el.placeholder=v;});
+  document.querySelectorAll(".lang button").forEach(b=>b.classList.toggle("active",b.dataset.lang===LANG));
+  renderSigs();renderTabs();renderPanel();renderHours();
+}
+function setLang(l){LANG=l;localStorage.setItem("pc_lang",l);applyLang();}
+
+function renderSigs(){
+  document.getElementById("sigList").innerHTML=SIGS.map((s,i)=>`
+    <div class="spec-row reveal" data-delay="${i+1}">
+      <div class="spec-row-main"><span class="k">${s["k_"+LANG]}</span><h3>${s.n}</h3><p>${s[LANG]}</p></div>
+      <span class="spec-price">${s.p}</span>
+    </div>`).join("");
+  observeReveals();
+}
+function renderTabs(){
+  const t=document.getElementById("tabs");
+  t.innerHTML=MENU.map(c=>`<button class="vtab ${c.id===activeCat?'active':''}" data-cat="${c.id}"><span>${c[LANG]}</span><span class="dot"></span></button>`).join("");
+  t.querySelectorAll(".vtab").forEach(b=>b.onclick=()=>{activeCat=b.dataset.cat;renderTabs();renderPanel();document.getElementById('menu').scrollIntoView({behavior:'smooth',block:'start'});});
+}
+function heat(h){let s='<span class="spice">';for(let i=1;i<=4;i++)s+=`<i class="${i<=h?'on':''}"></i>`;return s+'</span>';}
+function renderPanel(){
+  const cat=MENU.find(c=>c.id===activeCat),p=document.getElementById("menuPanel");
+  let html="";const note=cat["note_"+LANG];if(note)html+=`<p class="cat-note">${note}</p>`;
+  if(cat.type==="grid"){
+    html+='<div class="extras-grid">'+cat.items.map(it=>`<div class="extra-row"><span class="nm">${it.n}</span><span class="dots"></span><span class="px">${it.p}€</span></div>`).join("")+'</div>';
+  }else if(cat.type==="spice"){
+    html+=`<div class="heat-legend"><span><i style="opacity:.4"></i>${LANG==='el'?'Ήπιο':'Mild'}</span><span><i></i><i></i>${LANG==='el'?'Μέτριο':'Medium'}</span><span><i></i><i></i><i></i>${LANG==='el'?'Καυτερό':'Hot'}</span><span><i></i><i></i><i></i><i></i>Dinamita</span></div>`;
+    html+=cat.items.map(it=>`<div class="m-item"><div class="m-main"><div class="m-name">${it.n} <span class="meta">${it["kind_"+LANG]}</span> ${heat(it.heat)}</div><div class="m-desc">${it["lvl_"+LANG]}</div></div><span class="m-price">${it.p}€</span></div>`).join("");
+  }else{
+    html+=cat.items.map(it=>{const meta=it.meta?`<span class="meta">${it.meta}</span>`:"";const vg=it.vg?`<span class="vg">${LANG==='el'?'Χορτοφ.':'Veg'}</span>`:"";return `<div class="m-item"><div class="m-main"><div class="m-name">${it.n} ${meta} ${vg}</div><div class="m-desc">${it[LANG]}</div></div><span class="m-price">${it.p}€</span></div>`;}).join("");
+  }
+  p.innerHTML=html;
+}
+(function(){
+  document.getElementById("gGrid").innerHTML=GALLERY.map((g,i)=>`
+    <figure class="g-item ${g.c}">
+      <img src="assets/gallery-${i+1}.jpg" alt="${g.en}" onerror="this.style.display='none';this.closest('.g-item').insertAdjacentHTML('beforeend','<div class=ph-note>assets/gallery-${i+1}.jpg</div>')"/>
+      <figcaption class="cap" data-en="${g.en}" data-el="${g.el}">${g.en}</figcaption>
+    </figure>`).join("");
+})();
+function renderHours(){
+  const today=new Date().getDay();
+  document.getElementById("hours").innerHTML=HOURS.map(r=>{const t=r.dow===today;return `<div class="hrow ${t?'today':''}"><span class="d">${r[LANG]} ${t?`<span class="pill">${LANG==='el'?'Σήμερα':'Today'}</span>`:''}</span><span>${r.h}</span></div>`;}).join("");
+}
+
+document.getElementById("resvForm").addEventListener("submit",function(e){
+  e.preventDefault();const f=e.target,msg=document.getElementById("resvMsg");
+  if(!f.checkValidity()){f.reportValidity();return;}
+  const d=Object.fromEntries(new FormData(f).entries());const first=(d.name||"").trim().split(" ")[0];
+  msg.innerHTML=LANG==='el'?`Ευχαριστούμε, ${first}. Λάβαμε το αίτημα για ${d.guests} άτομα στις ${d.date} στις ${d.time}. Θα καλέσουμε στο ${d.phone} για επιβεβαίωση. ¡Nos vemos!`:`Thank you, ${first}. We've received your request for ${d.guests} on ${d.date} at ${d.time}. We'll call ${d.phone} to confirm. ¡Nos vemos!`;
+  msg.classList.add("show");f.querySelector("button[type=submit]").innerHTML=LANG==='el'?'Στάλθηκε ✓':'Request sent ✓';
+});
+document.getElementById("newsForm").addEventListener("submit",function(e){
+  e.preventDefault();const f=e.target;if(!f.checkValidity()){f.reportValidity();return;}
+  document.getElementById("newsOk").textContent=LANG==='el'?'Μπήκες στη λίστα. ¡Gracias!':"You're on the list. ¡Gracias!";f.reset();
+});
+
+const nav=document.getElementById("nav");
+const onScroll=()=>nav.classList.toggle("solid",window.scrollY>40);
+window.addEventListener("scroll",onScroll,{passive:true});onScroll();
+document.querySelectorAll(".lang button").forEach(b=>b.addEventListener("click",()=>setLang(b.dataset.lang)));
+const mob=document.getElementById("mobile");
+document.getElementById("burger").onclick=()=>mob.classList.add("open");
+document.getElementById("closeMenu").onclick=()=>mob.classList.remove("open");
+mob.querySelectorAll("a").forEach(a=>a.onclick=()=>mob.classList.remove("open"));
+
+let io;
+function observeReveals(){
+  if(!io)io=new IntersectionObserver((es)=>{es.forEach(en=>{if(en.isIntersecting){en.target.classList.add("in");io.unobserve(en.target);countUp(en.target);}})},{threshold:.14});
+  document.querySelectorAll(".reveal:not(.in)").forEach(el=>io.observe(el));
+}
+function countUp(scope){
+  scope.querySelectorAll&&scope.querySelectorAll("[data-count]").forEach(el=>{
+    if(el.dataset.done)return;el.dataset.done=1;
+    const target=+el.dataset.count,sfx=el.dataset.suffix||"";let n=0;const step=Math.max(1,Math.round(target/28));
+    const t=setInterval(()=>{n+=step;if(n>=target){n=target;clearInterval(t);}el.textContent=n+sfx;},28);
+  });
+}
+applyLang();observeReveals();
+window.addEventListener("load",()=>document.body.classList.add("loaded"));
+setTimeout(()=>document.body.classList.add("loaded"),600);
+</script>
+</body>
+</html>
